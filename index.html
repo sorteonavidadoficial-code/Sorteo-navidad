@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gran Sorteo Extraordinario de Navidad 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #162440, #070b14);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px;
+      line-height: 1.5;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 22px;
+      padding: 35px 25px;
+      max-width: 760px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #f3d06b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      color: #ffd700;
+      margin: 0 0 10px 0;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 580px;
+      margin: 0 auto 25px auto;
+    }
+
+    /* CONTADOR */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 14px;
+      padding: 16px 6px;
+    }
+    .num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #ffd700;
+      display: block;
+    }
+    .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+    }
+
+    /* CAJA DE GANADORES (OCULTA HASTA EL DÍA DEL SORTEO) */
+    .winners-container {
+      display: none;
+      margin: 25px auto 35px auto;
+      gap: 16px;
+      flex-direction: column;
+      max-width: 540px;
+    }
+    .winner-box-1 {
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c99e2c, #f9e27d);
+      color: #111;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    }
+    .winner-box-2 {
+      padding: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #b8c2cc, #edf2f7);
+      color: #111;
+    }
+    .prize-winner-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+    .winner-number {
+      font-size: 3rem;
+      font-weight: 900;
+      margin: 6px 0;
+      letter-spacing: 2px;
+    }
+
+    /* SECCIÓN DE PREMIOS */
+    .section-title {
+      font-size: 1.3rem;
+      color: #f8fafc;
+      margin: 35px 0 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+    .prize-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prize-card.gold {
+      border-color: rgba(255, 215, 0, 0.45);
+    }
+    .prize-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: #000;
+      height: 160px;
+    }
+    .prize-images img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .prize-content {
+      padding: 20px;
+    }
+    .prize-rank {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .rank-1 {
+      background: #ffd700;
+      color: #000;
+    }
+    .rank-2 {
+      background: #cbd5e1;
+      color: #000;
+    }
+    .prize-content h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+    .prize-content ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .prize-content li {
+      margin-bottom: 8px;
+    }
+
+    /* BASES Y CONTACTO */
+    .info-box {
+      margin-top: 30px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .info-box h4 {
+      margin: 0 0 10px 0;
+      color: #ffd700;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+    .info-box p {
+      margin: 6px 0;
+    }
+    .footer {
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .footer a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Edición Oficial · Navidad 2026</div>
+    <h1>🎄 Gran Sorteo Extraordinario de Navidad 🎄</h1>
+    <p class="subtitle" id="subtitle">
+      Celebración del sorteo el <strong>24 de diciembre de 2026 a las 20:00 h</strong>. La publicación de las papeletas premiadas se activará automáticamente al finalizar la cuenta atrás:
+    </p>
+
+    <!-- CONTADOR EN DIRECTO -->
+    <div class="countdown" id="countdown">
+      <div class="box"><span class="num" id="days">00</span><span class="label">Días</span></div>
+      <div class="box"><span class="num" id="hours">00</span><span class="label">Horas</span></div>
+      <div class="box"><span class="num" id="minutes">00</span><span class="label">Min</span></div>
+      <div class="box"><span class="num" id="seconds">00</span><span class="label">Seg</span></div>
+    </div>
+
+    <!-- RESULTADOS DEL SORTEO -->
+    <div class="winners-container" id="winnersContainer">
+      <div class="winner-box-1">
+        <div class="prize-winner-title">🥇 1.º Premio · iPhone 18 Pro Max o Viaje</div>
+        <div class="winner-number" id="winnerNumber1">PENDIENTE</div>
+      </div>
+
+      <div class="winner-box-2">
+        <div class="prize-winner-title">🥈 2.º Premio · PS5 Pro o PC Gaming</div>
+        <div class="winner-number" id="winnerNumber2">PENDIENTE</div>
+      </div>
+
+      <p style="font-size: 0.92rem; color: #f8fafc; margin-top: 8px;">
+        ¡Enhorabuena a los titulares premiados! Contactad con la organización en <strong>sorteonavidad.oficial@gmail.com</strong> adjuntando fotografía de vuestra papeleta original.
+      </p>
+    </div>
+
+    <!-- DETALLE DE PREMIOS CON IMÁGENES -->
+    <h2 class="section-title">Premios Oficiales del Sorteo</h2>
+    <div class="prizes-grid">
+
+      <!-- PRIMER PREMIO -->
+      <div class="prize-card gold">
+        <div class="prize-images">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="Apple iPhone 18 Pro Max">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80" alt="Viaje para dos personas">
+        </div>
+        <div class="prize-content">
+          <span class="prize-rank rank-1">🥇 1.º Premio · A elección del ganador</span>
+          <h3>Apple iPhone 18 Pro Max o Experiencia de Viaje</h3>
+          <ul>
+            <li><strong>Opción A:</strong> Teléfono Apple iPhone 18 Pro Max (256 GB), libre y precintado de fábrica.</li>
+            <li><strong>Opción B:</strong> Experiencia de viaje a elección para 2 personas con vuelos de ida y vuelta y alojamiento incluidos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SEGUNDO PREMIO -->
+      <div class="prize-card">
+        <div class="prize-images">
+          <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=600&q=80" alt="Consola PlayStation 5">
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" alt="PC Gaming de alto rendimiento">
+        </div>
+        <div class="prize-content">
+          <span class="prize-rank rank-2">🥈 2.º Premio · A elección del ganador</span>
+          <h3>Consola PlayStation®5 Pro o PC Gaming</h3>
+          <ul>
+            <li><strong>Opción A:</strong> Consola Sony PlayStation®5 Pro nueva y precintada.</li>
+            <li><strong>Opción B:</strong> Ordenador de sobremesa PC Gaming equivalente valorado en <strong>800 €</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BASES Y VALIDACIÓN -->
+    <div class="info-box">
+      <h4>Información y Validación de Participaciones</h4>
+      <p>• <strong>Publicación de resultados:</strong> Los dos números ganadores se mostrarán en esta misma página el 24 de diciembre de 2026 a las 20:00 h.</p>
+      <p>• <strong>Reclamación del premio:</strong> Es indispensable conservar y presentar la papeleta física original en buen estado, sin tachaduras ni alteraciones.</p>
+      <p>• <strong>Elección de modalidad:</strong> Cada ganador comunicará a la organización cuál de las dos opciones incluidas en su categoría desea recibir.</p>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <div class="footer">
+      Atención al participante, consultas y reclamación de premios:<br>
+      <a href="mailto:sorteonavidad.oficial@gmail.com">sorteonavidad.oficial@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    // 1. FECHA Y HORA DEL SORTEO (Formato: AAAA-MM-DDTHH:MM:SS)
+    const fechaSorteo = new Date("2026-12-24T20:00:00").getTime();
+
+    // 2. NÚMEROS GANADORES (Déjalos en "PENDIENTE" hasta el día del sorteo)
+    const primerGanador = "PENDIENTE";
+    const segundoGanador = "PENDIENTE";
+
+    const timer = setInterval(() => {
+      const ahora = new Date().getTime();
+      const distancia = fechaSorteo - ahora;
+
+      if (distancia <= 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("subtitle").innerText = "¡Resultados oficiales del Gran Sorteo de Navidad 2026!";
+        document.getElementById("winnersContainer").style.display = "flex";
+        document.getElementById("winnerNumber1").innerText = primerGanador;
+        document.getElementById("winnerNumber2").innerText = segundoGanador;
+        return;
+      }
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(dias).padStart(2, "0");
+      document.getElementById("hours").innerText = String(horas).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutos).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(segundos).padStart(2, "0");
+    }, 1000);
+  </script>
+</body>
+</html>
