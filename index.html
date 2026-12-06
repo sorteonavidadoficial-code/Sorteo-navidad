@@ -243,12 +243,12 @@
     <div class="winners-container" id="winnersContainer">
       <div class="winner-box-1">
         <div class="prize-winner-title">🥇 1.º Premio · iPhone 18 Pro Max o Viaje</div>
-        <div class="winner-number" id="winnerNumber1">PENDIENTE</div>
+        <div class="winner-number" id="winnerNumber1">4928</div>
       </div>
 
       <div class="winner-box-2">
         <div class="prize-winner-title">🥈 2.º Premio · PS5 Pro o PC Gaming</div>
-        <div class="winner-number" id="winnerNumber2">PENDIENTE</div>
+        <div class="winner-number" id="winnerNumber2">1893</div>
       </div>
 
       <p style="font-size: 0.92rem; color: #f8fafc; margin-top: 8px;">
@@ -313,11 +313,11 @@
     // 1. FECHA Y HORA DEL SORTEO (Formato: AAAA-MM-DDTHH:MM:SS)
     const fechaSorteo = new Date("2026-12-24T20:00:00").getTime();
 
-    // 2. NÚMEROS GANADORES (Déjalos en "PENDIENTE" hasta el día del sorteo)
-    const primerGanador = "PENDIENTE";
-    const segundoGanador = "PENDIENTE";
+    // 2. NÚMEROS GANADORES
+    const primerGanador = "4928";
+    const segundoGanador = "1893";
 
-    const timer = setInterval(() => {
+    function actualizarContador() {
       const ahora = new Date().getTime();
       const distancia = fechaSorteo - ahora;
 
@@ -340,7 +340,10 @@
       document.getElementById("hours").innerText = String(horas).padStart(2, "0");
       document.getElementById("minutes").innerText = String(minutos).padStart(2, "0");
       document.getElementById("seconds").innerText = String(segundos).padStart(2, "0");
-    }, 1000);
+    }
+
+    actualizarContador();
+    const timer = setInterval(actualizarContador, 1000);
   </script>
 </body>
 </html>
